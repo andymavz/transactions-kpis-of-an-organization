@@ -1,0 +1,21 @@
+Transaction Data
+You are provided with employee travel transaction data from a business. The dataset’s fact table contains the following fields: Transaction ID (PK), Transaction Date, Line-Item ID, Employee ID, Location ID, Expense Type ID, and Amount. ‘Amount’ will serve as your value column. You are provided with three dimensional tables: Expense Type, Location, and Employee. You should transform and/or restructure these tables as appropriate to form relationships with the fact table. 
+Employee ID is a 4-digit number that should contain no leading or lagging spaces nor any extraneous symbols before, after, or within the ID. 
+Location ID is a numerical ID that ranges from 1 to 5 characters and should be free of leading or lagging spaces as well as any extraneous symbols before, after, or within the ID. 
+Expense Type ID is a 4-digit alphanumeric key that contains 3 numbers followed by a letter. The ID should not contain any leading, lagging, or inter-string spaces nor any extraneous symbols before, after, or within the ID.
+Transaction Date lists a date between the beginning of 2022 and the end of 2023. 
+You should create a Date Table using DAX which runs an appropriate length for the dataset and includes columns for the following: 
+* Date
+* Month (Number)
+* Month (Name)
+* Week
+* Year
+* Reporting Month (Month Name + Year). 
+You should create a relationship between the date table and your fact table.
+Once all relationships are formed, you should write the following measures:
+* A measure that will return a SUM aggregation of Amount for 2022
+* A measure that will return a SUM aggregation of Amount for 2023
+* A measure that will return the State Abbreviation with the highest cumulative spend across the full time period of the dataset
+* A measure that will return the Expense Type (Name) with the highest cumulative spend for 2023 specifically
+* A measure that will return how many transactions were made in Indiana across the full time period of the dataset
+* A measure that will return the State Name that is linked to the lowest number of transactions in 2022 

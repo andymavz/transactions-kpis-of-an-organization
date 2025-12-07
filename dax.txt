@@ -1,0 +1,57 @@
+Aggregate Sum of Amount 2022 = CALCULATE(SUM('Transaction Data (F)'[Amount]),YEAR('Transaction Data (F)'[Transaction Date])=2022)
+
+Aggreggate Sum of Amount 2023 = CALCULATE(SUM('Transaction Data (F)'[Amount]),YEAR('Transaction Data (F)'[Transaction Date])=2023)
+
+Expense Type Max 2023 = 
+VAR ExpenseTypeTable =
+    SUMMARIZE (
+        FILTER(NATURALINNERJOIN('Transaction Data (F)','Expense Type (D)'),YEAR([Transaction Date])=2023),
+        [Expense Type],
+        "TotalSpend", SUM ( [Amount] )
+    )
+VAR MaxSpend =
+    MAXX ( ExpenseTypeTable, [TotalSpend] )
+VAR expType =
+    MAXX (
+        FILTER ( ExpenseTypeTable, [TotalSpend] = MaxSpend ),
+        [Expense Type]
+    )
+RETURN
+    expType
+
+Max Amount by Abbr = 
+VAR StateSpendTable =
+    SUMMARIZE (
+        NATURALINNERJOIN('Transaction Data (F)','Location (D)'),
+        [State Abr],
+        "TotalSpend", SUM ( [Amount] )
+    )
+VAR MaxSpend =
+    MAXX ( StateSpendTable, [TotalSpend] )
+VAR abbr =
+    MAXX (
+        FILTER ( StateSpendTable, [TotalSpend] = MaxSpend ),
+        [State Abr]
+    )
+RETURN
+    abbr
+
+State with Lowest Number of Transactions 2022 = 
+VAR TxCountTable =
+    SUMMARIZE (
+        FILTER(NATURALINNERJOIN('Transaction Data (F)','Location (D)'), YEAR([Transaction Date])=2022),
+        [State Name],
+        "Count", COUNT ( [Transaction ID] )
+    )
+VAR MinTx =
+    MINX ( TxCountTable, [Count] )
+VAR stName =
+    MINX (
+        FILTER ( TxCountTable, [Count] = MinTx ),
+        [State Name]
+    )
+RETURN
+    stName
+
+Transaction Count Indiana = 
+CALCULATE(COUNT([Transaction ID]),FILTER(NATURALINNERJOIN('Transaction Data (F)','Location (D)'), [State Name]="Indiana"))
